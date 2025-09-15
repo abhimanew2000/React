@@ -1,0 +1,48 @@
+{
+  "title": "Student Information",
+  "titleFontSize": "18px",
+  "fields": [
+    {
+      "id": "studentName",
+      "label": "Student Name",
+      "type": "text",
+      "placeholder": "Enter student name",
+      "validators": "required|alphabetic",
+      "fontSize": "14px"
+    },
+    {
+      "id": "studentId",
+      "label": "Student ID",
+      "type": "text",
+      "placeholder": "Enter student ID",
+      "validators": "required",
+      "fontSize": "14px"
+    },
+    {
+      "id": "age",
+      "label": "Age",
+      "type": "number",
+      "placeholder": "Enter age",
+      "validators": "required|integer",
+      "min": 16,
+      "max": 25,
+      "fontSize": "14px"
+    },
+    {
+      "id": "grade",
+      "label": "Grade",
+      "type": "text",
+      "placeholder": "Enter grade",
+      "validators": "required",
+      "fontSize": "14px"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "type": "email",
+      "placeholder": "Enter email",
+      "validators": "required",
+      "fontSize": "14px"
+    }
+  ]
+}

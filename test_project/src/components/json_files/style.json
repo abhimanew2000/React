@@ -1,0 +1,37 @@
+{
+  "title": "Student Information",
+  "fields": [
+    {
+      "id": "studentName",
+      "label": "Student Name",
+      "type": "text",
+      "placeholder": "Enter student name",
+      "validators": "required|alphabetic",
+      "maxLength": 10,
+      "fontSize": "16px"
+    },
+    {
+      "id": "age",
+      "label": "Age",
+      "type": "number",
+      "placeholder": "Enter age",
+      "min": 1,
+      "max": 120,
+      "validators": "required|integer"
+    },
+    {
+      "id": "gender",
+      "label": "Gender",
+      "type": "select",
+      "options": ["Male", "Female", "Other"],
+      "validators": "required"
+    },
+    {
+      "id": "schoolName",
+      "label": "School Name",
+      "type": "text",
+      "defaultValue": "Springfield High School",
+      "readOnly": true
+    }
+  ]
+}

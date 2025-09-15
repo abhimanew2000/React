@@ -1,0 +1,40 @@
+{
+  "title": "Staff Information",
+  "fields": [
+    {
+      "id": "staffName",
+      "label": "Staff Name",
+      "type": "text",
+      "placeholder": "Enter staff name",
+      "validators": "required|alphabetic",
+      "maxLength": 30,
+      "group": "staff"
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "type": "select",
+      "options": ["Clerk", "Librarian", "Accountant", "Lab Assistant", "Security"],
+      "validators": "required",
+      "group": "staff"
+    },
+    {
+      "id": "yearsWorked",
+      "label": "Years Worked",
+      "type": "number",
+      "placeholder": "Enter years worked",
+      "min": 0,
+      "max": 40,
+      "validators": "required|integer",
+      "group": "staff"
+    },
+    {
+      "id": "schoolName",
+      "label": "School Name",
+      "type": "text",
+      "defaultValue": "Springfield High School",
+      "readOnly": true,
+      "group": "staff"
+    }
+  ]
+}

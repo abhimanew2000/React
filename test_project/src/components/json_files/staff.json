@@ -1,0 +1,46 @@
+{
+  "title": "Staff Information",
+  "titleFontSize": "18px",
+  "fields": [
+    {
+      "id": "staffName",
+      "label": "Staff Name",
+      "type": "text",
+      "placeholder": "Enter staff name",
+      "validators": "required|alphabetic",
+      "fontSize": "14px"
+    },
+    {
+      "id": "employeeId",
+      "label": "Employee ID",
+      "type": "text",
+      "placeholder": "Enter employee ID",
+      "validators": "required",
+      "fontSize": "14px"
+    },
+    {
+      "id": "department",
+      "label": "Department",
+      "type": "text",
+      "placeholder": "Enter department",
+      "validators": "required",
+      "fontSize": "14px"
+    },
+    {
+      "id": "position",
+      "label": "Position",
+      "type": "text",
+      "placeholder": "Enter position",
+      "validators": "required",
+      "fontSize": "14px"
+    },
+    {
+      "id": "phone",
+      "label": "Phone Number",
+      "type": "tel",
+      "placeholder": "Enter phone number",
+      "validators": "required",
+      "fontSize": "14px"
+    }
+  ]
+}

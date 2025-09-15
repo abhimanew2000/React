@@ -1,0 +1,48 @@
+{
+  "title": "Teacher Information",
+  "titleFontSize": "18px",
+  "fields": [
+    {
+      "id": "teacherName",
+      "label": "Teacher Name",
+      "type": "text",
+      "placeholder": "Enter teacher name",
+      "validators": "required|alphabetic",
+      "fontSize": "14px"
+    },
+    {
+      "id": "employeeId",
+      "label": "Employee ID",
+      "type": "text",
+      "placeholder": "Enter employee ID",
+      "validators": "required",
+      "fontSize": "14px"
+    },
+    {
+      "id": "subject",
+      "label": "Subject",
+      "type": "text",
+      "placeholder": "Enter subject taught",
+      "validators": "required",
+      "fontSize": "14px"
+    },
+    {
+      "id": "experience",
+      "label": "Years of Experience",
+      "type": "number",
+      "placeholder": "Enter years of experience",
+      "validators": "required|integer",
+      "min": 0,
+      "max": 50,
+      "fontSize": "14px"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "type": "email",
+      "placeholder": "Enter email",
+      "validators": "required",
+      "fontSize": "14px"
+    }
+  ]
+}

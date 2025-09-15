@@ -1,0 +1,163 @@
+{
+  "id": "usersTable",
+  "type": "table",
+  "title": "Users Management",
+  "styles": {
+    "margin": "16px",
+    "padding": "16px",
+    "border": "1px solid #ccc",
+    "borderRadius": "8px"
+  },
+  "apiConfig": {
+    "url": "http://127.0.0.1:8000/api/users/",
+    "autoLoad": true
+  },
+  "columns": [
+    { "key": "id", "label": "ID", "readOnly": true },
+    { "key": "name", "label": "Full Name", "editable": true },
+    { "key": "username", "label": "Username", "editable": true },
+    { "key": "email", "label": "Email", "editable": true },
+    { "key": "phone", "label": "Phone", "readOnly": true },
+    { "key": "website", "label": "Website", "disabled": true },
+    { "key": "company.name", "label": "Company", "readOnly": true }
+  ],
+  "table": {
+    "styles": {
+      "container": "min-w-full border border-gray-300",
+      "header": {
+        "row": "bg-gray-100",
+        "cell": "border px-4 py-2 text-left"
+      },
+      "body": {
+        "row": "hover:bg-gray-50",
+        "cell": "border"
+      }
+    },
+    "actions": {
+      "enabled": true,
+      "columnLabel": "Actions",
+      "styles": {
+        "container": "flex gap-2",
+        "cell": "border px-2 py-1"
+      },
+      "buttons": [
+        {
+          "type": "edit",
+          "label": "Edit",
+          "action": "edit",
+          "styles": {
+            "base": "px-2 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm",
+            "background": "#3b82f6",
+            "color": "#fff",
+            "hoverBackground": "#2563eb"
+          }
+        },
+        {
+          "type": "delete",
+          "label": "Delete",
+          "action": "delete",
+          "styles": {
+            "base": "px-2 py-1 bg-red-500 text-white rounded hover:bg-red-600 text-sm",
+            "background": "#ef4444",
+            "color": "#fff",
+            "hoverBackground": "#dc2626"
+          }
+        }
+      ]
+    }
+  },
+  "pagination": {
+    "enabled": true,
+    "itemsPerPage": 10,
+    "showInfo": true,
+    "maxVisiblePages": 5,
+    "styles": {
+      "container": "flex justify-between items-center mt-4",
+      "info": "text-sm text-gray-600",
+      "controls": "flex items-center gap-2",
+      "button": {
+        "base": "px-3 py-1 border rounded",
+        "disabled": "disabled:opacity-50 disabled:cursor-not-allowed",
+        "hover": "hover:bg-gray-50",
+        "active": "bg-blue-500 text-white"
+      },
+      "pageNumbers": "flex items-center gap-1"
+    },
+    "labels": {
+      "previous": "Previous",
+      "next": "Next",
+      "showingText": "Showing {start} to {end} of {total} entries",
+      "filteredText": " (filtered from {originalTotal} total)"
+    }
+  },
+  "editModal": {
+    "title": "Edit User",
+    "styles": {
+      "maxWidth": "600px",
+      "padding": "20px",
+      "borderRadius": "8px"
+    },
+    "fields": [
+      { "key": "id", "label": "ID", "type": "text", "readOnly": true, "style": { "background": "#f3f3f3" } },
+      { "key": "name", "label": "Full Name", "type": "text", "editable": true, "validators": "required|min:3|max:100" },
+      { "key": "username", "label": "Username", "type": "text", "editable": true, "validators": "required|alphanumeric" },
+      { "key": "email", "label": "Email", "type": "email", "editable": true, "validators": "required|email" },
+      { "key": "phone", "label": "Phone", "type": "tel", "readOnly": true },
+      { "key": "website", "label": "Website", "type": "text", "disabled": true },
+      { "key": "company.name", "label": "Company", "type": "text", "readOnly": true }
+    ],
+    "buttons": [
+      {
+        "type": "secondary",
+        "label": "Cancel",
+        "action": "cancel",
+        "styles": { "background": "#6b7280", "color": "#fff", "hoverBackground": "#4b5563" }
+      },
+      {
+        "type": "primary",
+        "label": "Save Changes",
+        "action": "update",
+        "api": {
+          "url": "http://127.0.0.1:8000/api/users",
+          "method": "PATCH",
+          "headers": { "Content-Type": "application/json" },
+          "successMessage": "User updated successfully!",
+          "errorMessage": "Failed to update user",
+          "refreshTable": true
+        },
+        "styles": { "background": "#3b82f6", "color": "#fff", "hoverBackground": "#2563eb" }
+      }
+    ]
+  },
+  "deleteModal": {
+    "title": "Confirm Delete",
+    "styles": {
+      "maxWidth": "500px",
+      "padding": "20px",
+      "borderRadius": "8px"
+    },
+    "message": "Are you sure you want to delete user \"{userName}\"?",
+    "buttons": [
+      {
+        "type": "secondary",
+        "label": "Cancel",
+        "action": "cancel",
+        "styles": { "background": "#6b7280", "color": "#fff", "hoverBackground": "#4b5563" }
+      },
+      {
+        "type": "primary",
+        "label": "Delete",
+        "action": "delete",
+        "api": {
+          "url": "http://127.0.0.1:8000/api/users",
+          "method": "DELETE",
+          "headers": { "Content-Type": "application/json" },
+          "successMessage": "User deleted successfully!",
+          "errorMessage": "Failed to delete user",
+          "refreshTable": true
+        },
+        "styles": { "background": "#ef4444", "color": "#fff", "hoverBackground": "#b91c1c" }
+      }
+    ]
+  }
+}
